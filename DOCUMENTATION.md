@@ -2,12 +2,13 @@
 
 You can see below the API reference of this module.
 
-### `tinyreq(options, callback)`
+### `tinyreq(options, callback)` <sup><small><kbd>function</kbd></small></sup>
+
 Creates http(s) requests.
 
 #### Params
-
 - **String|Object** `options`: A string being the request url or an object containing the following fields:
+
  - `url` (String): The request url.
  - `method` (String): The request method.
  - `data` (Object): The request POST data.
