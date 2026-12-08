@@ -1,6 +1,6 @@
 {
   "name": "tinyreq",
-  "version": "3.4.4",
+  "version": "4.0.0",
   "description": "Tiny library for making http(s) requests.",
   "main": "lib/index.js",
   "directories": {
