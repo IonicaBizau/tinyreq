@@ -59,3 +59,25 @@ it("should support piping and no callback", cb => {
         cb()
     })
 })
+
+// Nested POST data
+it("should support nested objects in POST data", cb => {
+    const server = require("http").createServer((req, res) => {
+        let body = ""
+        req.on("data", c => body += c).on("end", () => res.end(body))
+    }).listen(0, () => {
+        TinyReq({
+            url: `http://localhost:${server.address().port}/`
+          , data: {
+                someKey: 0
+              , someObj: { someOtherKey: "test" }
+              , list: [1, 2]
+            }
+        }, (err, body) => {
+            server.close()
+            Assert.equal(err, null)
+            Assert.equal(decodeURIComponent(body), "someKey=0&someObj[someOtherKey]=test&list=1&list=2")
+            cb()
+        })
+    })
+})
